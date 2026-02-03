@@ -1,65 +1,77 @@
-import Image from "next/image";
+"use client";
+
+import Link from 'next/link';
+import styles from './home.module.css';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.container}>
+      {/* Navbar */}
+      <nav className={styles.navbar}>
+        <div className={styles.logo}>Uber</div>
+        <ul className={styles.navLinks}>
+          <li><Link href="/" className={styles.navLink}>Home</Link></li>
+          <li><Link href="/ride" className={styles.navLink}>Ride</Link></li>
+          <li><Link href="/drive" className={styles.navLink}>Drive</Link></li>
+          <li><Link href="/business" className={styles.navLink}>Business</Link></li>
+          <li><Link href="/about" className={styles.navLink}>About</Link></li>
+        </ul>
+      </nav>
+
+      {/* Hero Section */}
+      <section className={styles.hero}>
+        {/* Left Subsection: Booking Form */}
+        <div className={styles.heroLeft}>
+          <h1 className={styles.heroHeading}>Request a ride for now or later</h1>
+          
+          <div className={styles.heroSubheading}>
+            <span className={styles.discountIcon}>&#10004;</span> {/* Checkmark */}
+            <span>Up to 50% off your first 5 Uber rides.</span>
+          </div>
+
+          <form className={styles.bookingForm} onSubmit={(e) => e.preventDefault()}>
+            <div className={styles.dropdownWrapper}>
+               <button className={styles.timeDropdown}>
+                  &#128337; Pickup now &#9662;
+               </button>
+            </div>
+            
+            <div className={styles.inputGroup}>
+              <div className={styles.inputConnector}></div>
+              <input type="text" placeholder="Pickup location" className={styles.inputField} />
+              <input type="text" placeholder="Dropoff location" className={styles.inputField} />
+            </div>
+
+            <button className={styles.bookButton}>
+              Book
+            </button> 
+          </form>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Right Subsection: Image */}
+        <div className={styles.heroRight}>
+          <div className={styles.heroImageWrapper}>
+            <img 
+               src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop" 
+               alt="Uber Ride" 
+               className={styles.heroImage}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Footer */}
+      <footer className={styles.footer}>
+        <div className={styles.footerContent}>
+          <div>
+            <h3 className={styles.footerHeading}>Contact Us</h3>
+            <p>1234 Rideshare Blvd, Tech City, TC 90210</p>
+            <p>Email: support@uber-clone.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+          </div>
+          <p style={{ marginTop: '2rem', color: '#888' }}>&copy; {new Date().getFullYear()} Uber. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
